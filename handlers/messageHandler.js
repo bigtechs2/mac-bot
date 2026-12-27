@@ -1,5 +1,6 @@
 const config = require('../config/config.json');
-const { connectDB, Toggle } = require('../lib/db');
+const { connectDB } = require('../lib/db');
+const { runAutoReply } = require('./autoReply');
 
 // ── Greeting patterns (whole message only) ──
 const GREETING_PATTERNS = [
@@ -10,17 +11,11 @@ const GREETING_PATTERNS = [
     /^\/?start$/i
 ];
 
-/**
- * Check kama ujumbe ni pure greeting (whole message)
- */
 function isGreeting(text) {
     if (!text) return false;
     return GREETING_PATTERNS.some(p => p.test(text.trim()));
 }
 
-/**
- * Extract text from message (conversation, extended, captions)
- */
 function extractText(msg) {
     const m = msg?.message;
     if (!m) return '';
@@ -34,9 +29,6 @@ function extractText(msg) {
     );
 }
 
-/**
- * Run a command safely (catch errors)
- */
 async function runCommand(ctx, cmd, args, prefix, commandName) {
     ctx.args = args;
     ctx.used = { prefix, command: commandName };
@@ -53,10 +45,6 @@ async function runCommand(ctx, cmd, args, prefix, commandName) {
     }
 }
 
-/**
- * Main message handler
- * Called from Baileys on every incoming message
- */
 async function handleMessage(ctx) {
     try {
         await connectDB();
@@ -66,13 +54,12 @@ async function handleMessage(ctx) {
 
         // ── Filters ──
         if (!jid) return;
-        if (msg.key.fromMe) return;                          // ignore own messages
-        if (jid === 'status@broadcast') return;              // ignore status updates
+        if (msg.key.fromMe) return;
+        if (jid === 'status@broadcast') return;
 
         const isGroup = jid.endsWith('@g.us');
         const text = extractText(msg).trim();
-
-        if (!text) return; // media without caption — skip
+        if (!text) return;
 
         const prefix = config.system.prefix;
 
@@ -89,8 +76,7 @@ async function handleMessage(ctx) {
                 return await runCommand(ctx, cmd, argParts, prefix, commandName);
             }
 
-            // Unknown command — silent ignore
-            return;
+            return; // unknown command — silent
         }
 
         // ── 2. Groups — ignore non-command messages ──
@@ -102,23 +88,10 @@ async function handleMessage(ctx) {
             if (welcomeCmd) {
                 return await runCommand(ctx, welcomeCmd, [], prefix, 'welcome');
             }
-            // Welcome command not loaded — fall through to AI
         }
 
-        // ── 4. Toggle check (AI on/off) ──
-        const [global, perChat] = await Promise.all([
-            Toggle.findOne({ key: 'global' }).lean(),
-            Toggle.findOne({ key: jid }).lean()
-        ]);
-
-        const enabled = (global?.enabled !== false) && (perChat?.enabled !== false);
-        if (!enabled) return; // AI silent — human replies
-
-        // ── 5. Route to AI chat ──
-        const aiCmd = commands.get('ai');
-        if (aiCmd) {
-            return await runCommand(ctx, aiCmd, text.split(/\s+/), prefix, 'ai');
-        }
+        // ── 4. AI auto-reply (delegates to autoReply.js) ──
+        return await runAutoReply(ctx, text);
 
     } catch (err) {
         console.log('[handler] fatal error:', err.message);
