@@ -1,0 +1,88 @@
+{
+  "bot": {
+    "name": "MACDESIGNER DIGITAL SERVICE",
+    "shortName": "MACDESIGNER",
+    "thumbnail": "https://your-logo-url.com/logo.png",
+    "description": "Your trusted digital services partner in Tanzania"
+  },
+  "owner": {
+    "id": "2557XXXXXXXX",
+    "name": "MACDESIGNER Admin",
+    "email": "info@macdesigner.co.tz"
+  },
+  "system": {
+    "prefix": ".",
+    "timezone": "Africa/Dar_es_Salaam",
+    "language": "sw",
+    "coinName": "coins"
+  },
+  "msg": {
+    "footer": "MACDESIGNER DIGITAL SERVICE",
+    "processingText": "Inachakata...",
+    "errorText": "Hitilafu imetokea. Jaribu tena."
+  },
+  "ai": {
+    "maxTurns": 10,
+    "maxTokens": 500,
+    "temperature": 0.7,
+    "historyTTLHours": 6,
+    "typingIndicator": true
+  },
+  "handoff": {
+    "autoDetect": true,
+    "notifyOwner": true,
+    "sendContext": true,
+    "contextTurns": 6,
+    "silentOnAITrigger": true
+  },
+  "crm": {
+    "enabled": true,
+    "tags": ["macdesigner-customer", "whatsapp-bot"],
+    "source": "whatsapp-bot"
+  },
+  "features": {
+    "welcomeFlow": true,
+    "vCardOnFirstContact": true,
+    "googleCalendar": true,
+    "googleDrive": true,
+    "gmail": true,
+    "fluxImageGen": true
+  },
+  "services": [
+    {
+      "number": 1,
+      "name": "Document Services",
+      "description": "CV/Resume creation, typing, editing, PDF conversion, scanning, document formatting and preparation of official documents"
+    },
+    {
+      "number": 2,
+      "name": "Government Services",
+      "description": "Assistance with NIDA, RITA, TRA and BRELA services including registration, applications, updates, corrections, verification and business registration"
+    },
+    {
+      "number": 3,
+      "name": "Education Services",
+      "description": "HESLB applications and appeals, university applications, admissions, school-related applications and NECTA services"
+    },
+    {
+      "number": 4,
+      "name": "Job & Employment Services",
+      "description": "Job vacancy searching, job applications, CV preparation and employment application assistance"
+    },
+    {
+      "number": 5,
+      "name": "Digital Accounts Setup",
+      "description": "Gmail account setup, account recovery assistance, Google Drive, WhatsApp setup, Facebook and Instagram account setup"
+    },
+    {
+      "number": 7,
+      "name": "Immigration Services Assistance",
+      "description": "Guidance and assistance with immigration-related online services"
+    },
+    {
+      "number": 8,
+      "name": "Student & Academic Services",
+      "description": "Case Presentation Preparation, Field Visit Reports, Business Proposal, Research Proposal Preparation"
+    }
+  ]
+}
