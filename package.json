@@ -1,0 +1,35 @@
+{
+  "name": "macdesigner-bot",
+  "version": "1.0.0",
+  "description": "MACDESIGNER DIGITAL SERVICE — WhatsApp AI Bot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "google-auth": "node scripts/googleAuth.js",
+    "seed": "node scripts/seed.js",
+    "seed:clear": "node scripts/seed.js --clear"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "macdesigner",
+    "tanzania"
+  ],
+  "author": "MACDESIGNER DIGITAL SERVICE",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "baileys": "^6.7.0",
+    "dotenv": "^16.4.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "googleapis": "^144.0.0",
+    "mongoose": "^8.5.0",
+    "nodemailer": "^6.9.0",
+    "sharp": "^0.33.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
